@@ -1,0 +1,872 @@
+<!DOCTYPE html>
+<html lang="ar" dir="ltr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prep 1 Unit 1 Lessons 3 & 4 - Prepared by Mr. Fathy Moustafa</title>
+    <style>
+        :root {
+            --primary-blue: #002b66;
+            --primary-red: #8b0000;
+            --bright-blue: #0056b3;
+            --bright-red: #d9534f;
+            --dark-green: #006400;
+            --purple: #6f42c1;
+            --question-color: #0d47a1;
+            --option-color: #2e7d32;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f4f7f6;
+            margin: 0;
+            padding: 20px;
+            color: #111;
+            font-weight: bold;
+        }
+
+        header {
+            background-color: var(--primary-blue);
+            color: white;
+            text-align: center;
+            padding: 20px;
+            border-radius: 12px;
+            font-size: 1.8rem;
+            font-weight: 900;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+            margin-bottom: 25px;
+        }
+
+        .top-nav {
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+        }
+
+        .nav-btn {
+            background-color: #ffffff;
+            border: 3px solid var(--bright-blue);
+            color: var(--bright-blue);
+            padding: 14px 28px;
+            font-size: 1.25rem;
+            font-weight: 900;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 3px 6px rgba(0,0,0,0.1);
+        }
+
+        .nav-btn:hover, .nav-btn.active {
+            background-color: var(--bright-blue);
+            color: white;
+        }
+
+        .section {
+            display: none;
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 25px;
+        }
+
+        .section.active {
+            display: block;
+        }
+
+        h2, h3 {
+            font-size: 1.6rem;
+            font-weight: 900;
+        }
+
+        /* Controls Area */
+        .controls-card {
+            background-color: #eef4ff;
+            border-radius: 12px;
+            padding: 20px;
+            margin-bottom: 25px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            border: 2px solid #bcd4ff;
+        }
+
+        .audio-controls {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+            flex-wrap: wrap;
+            font-size: 1.2rem;
+        }
+
+        .control-btn {
+            background: white;
+            border: 2px solid #888;
+            padding: 10px 18px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 900;
+            font-size: 1.1rem;
+        }
+
+        .control-btn.selected {
+            background: var(--bright-blue);
+            color: white;
+            border-color: var(--bright-blue);
+        }
+
+        .custom-pronunciation {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .custom-pronunciation input {
+            flex-grow: 1;
+            padding: 12px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            border: 2px solid #888;
+            border-radius: 8px;
+        }
+
+        /* Vocab Grid */
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+            gap: 18px;
+        }
+
+        .vocab-card {
+            border: 3px solid #ccc;
+            border-radius: 12px;
+            padding: 16px;
+            text-align: center;
+            background-color: #fafafa;
+            cursor: pointer;
+            transition: transform 0.2s, border-color 0.2s;
+        }
+
+        .vocab-card:hover {
+            transform: translateY(-4px);
+            border-color: var(--bright-blue);
+        }
+
+        .vocab-word-blue {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary-blue);
+            margin-bottom: 6px;
+        }
+
+        .vocab-word-red {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: var(--primary-red);
+            margin-bottom: 6px;
+        }
+
+        .vocab-meaning {
+            font-size: 1.3rem;
+            font-weight: 900;
+            color: #222;
+            direction: rtl;
+        }
+
+        /* Quiz Styling */
+        .quiz-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 25px;
+        }
+
+        .quiz-table th, .quiz-table td {
+            border: 2px solid #bbb;
+            padding: 14px;
+            text-align: center;
+        }
+
+        .quiz-table th {
+            background-color: var(--primary-blue);
+            color: white;
+            font-size: 1.3rem;
+            font-weight: 900;
+        }
+
+        .quiz-input-group {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .quiz-input {
+            font-size: 1.3rem;
+            font-weight: 900;
+            padding: 8px;
+            width: 80%;
+            text-align: center;
+            border: 2px solid #888;
+            border-radius: 6px;
+        }
+
+        .input-blue { color: var(--primary-blue); }
+        .input-red { color: var(--primary-red); }
+
+        .correction-msg {
+            font-size: 1.1rem;
+            font-weight: 900;
+            color: #d32f2f;
+            direction: rtl;
+            margin-top: 4px;
+        }
+
+        .check-btn {
+            display: block;
+            width: 280px;
+            margin: 25px auto;
+            padding: 15px;
+            background-color: var(--primary-blue);
+            color: white;
+            font-size: 1.4rem;
+            font-weight: 900;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+        }
+
+        .check-btn:hover {
+            background-color: var(--bright-blue);
+        }
+
+        .feedback {
+            font-weight: 900;
+            font-size: 1.5rem;
+            margin-top: 15px;
+            text-align: center;
+        }
+
+        /* EMAIL CLIENT STYLING */
+        .email-container {
+            border: 3px solid #b0c4de;
+            border-radius: 12px;
+            background-color: #ffffff;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.08);
+            margin: 20px 0 35px 0;
+            overflow: hidden;
+        }
+
+        .email-header {
+            background-color: #f1f5f9;
+            padding: 20px;
+            border-bottom: 2px solid #cbd5e1;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            font-size: 1.25rem;
+        }
+
+        .email-field {
+            display: flex;
+            align-items: center;
+        }
+
+        .email-label {
+            width: 90px;
+            color: #64748b;
+            font-weight: 900;
+            text-transform: uppercase;
+        }
+
+        .email-value {
+            color: #0f172a;
+            font-weight: 900;
+        }
+
+        .email-body {
+            padding: 25px;
+            line-height: 1.8;
+            font-size: 1.35rem;
+        }
+
+        .email-sentence {
+            padding: 10px 14px;
+            margin: 8px 0;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: background-color 0.2s, transform 0.1s;
+            display: block;
+        }
+
+        .email-sentence:hover {
+            background-color: #e0f2fe;
+            transform: translateX(4px);
+        }
+
+        /* Multiple Choice Styling with Custom Colors */
+        .mc-card {
+            border: 2px solid #ccc;
+            padding: 20px;
+            margin-bottom: 25px;
+            border-radius: 10px;
+            background-color: #fdfdfd;
+        }
+
+        .mc-q {
+            font-size: 1.4rem;
+            font-weight: 900;
+            color: var(--question-color); /* السؤال بلون مميز */
+            margin-bottom: 14px;
+        }
+
+        .mc-options {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .mc-option {
+            padding: 12px 16px;
+            background: #f0fdf4;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1.25rem;
+            font-weight: 900;
+            color: var(--option-color); /* الاختيارات بلون آخر */
+            border: 2px solid #a5d6a7;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .mc-option:hover { background: #e8f5e9; }
+        .mc-option.selected { background: #c8e6c9; border-color: #2e7d32; }
+
+        .status-icon {
+            font-size: 1.4rem;
+            font-weight: bold;
+        }
+        
+        .explanation {
+            display: none;
+            margin-top: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            background-color: #eef7ee;
+            border: 2px solid #a3d9b1;
+            font-size: 1.2rem;
+            font-weight: 900;
+            direction: rtl;
+            text-align: right;
+            color: #004d1a;
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        PREPARED BY MR. FATHY MOUSTAFA (01289794499 / 01156573793)
+    </header>
+
+    <div class="top-nav">
+        <button class="nav-btn active" onclick="showSection('sec1')">PREP 1 UNIT 1 LESSON 3 & 4 VOCABULARY</button>
+        <button class="nav-btn" onclick="showSection('sec2')">CHECK THE VOCABULARY</button>
+        <button class="nav-btn" onclick="showSection('sec3')">DIGITAL DEVICES</button>
+        <button class="nav-btn" onclick="showSection('sec4')">EXERCISES</button>
+    </div>
+
+    <!-- GLOBAL AUDIO CONTROLS -->
+    <div class="controls-card">
+        <div class="audio-controls">
+            <span><strong>Voice Type:</strong></span>
+            <button class="control-btn selected" id="btn-female" onclick="setVoice('female')">👩 Female Voice</button>
+            <button class="control-btn" id="btn-male" onclick="setVoice('male')">👨 Male Voice</button>
+            
+            <span style="margin-left: 20px;"><strong>Voice Speed:</strong></span>
+            <button class="control-btn" onclick="setSpeed(0.5)">0.5x</button>
+            <button class="control-btn selected" id="spd-1" onclick="setSpeed(1.0)">1.0x</button>
+            <button class="control-btn" onclick="setSpeed(1.25)">1.25x</button>
+            <button class="control-btn" onclick="setSpeed(1.5)">1.5x</button>
+        </div>
+        <div class="custom-pronunciation">
+            <input type="text" id="customText" placeholder="Write any word or sentence here to check pronunciation...">
+            <button class="control-btn" style="background: var(--bright-blue); color: white;" onclick="speakCustom()">🔊 Listen</button>
+        </div>
+    </div>
+
+    <!-- SECTION 1: VOCABULARY DISPLAY (EXTENSIVE ALL WORDS) -->
+    <div id="sec1" class="section active">
+        <h2>Vocabulary List (Click any word to hear pronunciation)</h2>
+        <div class="vocab-grid" id="vocabGrid"></div>
+    </div>
+
+    <!-- SECTION 2: CHECK VOCABULARY QUIZ WITH ADVANCED CORRECTION -->
+    <div id="sec2" class="section">
+        <h2>Vocabulary & Irregular Verbs Quiz</h2>
+        <p style="font-size: 1.25rem; color: #444;">اكتب الكلمات والتصريفات، وعند الخطأ سيظهر النظام لك الخطأ والكلمة الصحيحة:</p>
+        
+        <table class="quiz-table">
+            <thead>
+                <tr>
+                    <th>المعنى بالعربية</th>
+                    <th>الكلمة / تصريفات الفعل بالإنجليزية</th>
+                </tr>
+            </thead>
+            <tbody id="quizTableBody"></tbody>
+        </table>
+
+        <button class="check-btn" onclick="checkQuizAnswers()">Check Answers</button>
+        <div class="feedback" id="quizFeedback"></div>
+    </div>
+
+    <!-- SECTION 3: DIGITAL DEVICES (REALISTIC EMAIL INTERFACE) -->
+    <div id="sec3" class="section">
+        <h2>Digital Devices - Reading Email</h2>
+        <p><em>اضغط على أي جملة داخل البريد الإلكتروني للاستماع لنطقها:</em></p>
+        
+        <!-- REAL EMAIL BOX UI -->
+        <div class="email-container">
+            <div class="email-header">
+                <div class="email-field">
+                    <span class="email-label">From:</span>
+                    <span class="email-value">Joury &lt;joury@digitalmail.com&gt;</span>
+                </div>
+                <div class="email-field">
+                    <span class="email-label">To:</span>
+                    <span class="email-value">Tala &lt;tala@digitalmail.com&gt;</span>
+                </div>
+                <div class="email-field">
+                    <span class="email-label">Subject:</span>
+                    <span class="email-value">My Favorite Digital Tools 💻📱</span>
+                </div>
+            </div>
+            <div class="email-body">
+                <span class="email-sentence" onclick="speak('Hi Tala, How are you?')">Hi Tala, How are you?</span>
+                
+                <span class="email-sentence" onclick="speak('Today I want to tell you about the digital tools I use every day to achieve my tasks.')">Today I want to tell you about the digital tools I use every day to achieve my tasks.</span>
+                
+                <span class="email-sentence" onclick="speak('First, I always do my homework on the computer.')">First, I always do my homework on the computer.</span>
+                
+                <span class="email-sentence" onclick="speak('I use the keyboard to write my assignment. It is used for writing and typing.')">I use the keyboard to write my assignment. It is used for writing and typing.</span>
+                
+                <span class="email-sentence" onclick="speak('I also use the mouse to move around the screen and click on things.')">I also use the mouse to move around the screen and click on things.</span>
+                
+                <span class="email-sentence" onclick="speak('When I watch videos or listen to music, I use my headphones or speakers.')">When I watch videos or listen to music, I use my headphones or speakers.</span>
+                
+                <span class="email-sentence" onclick="speak('If I want to make a video call with my friends online, I use the webcam.')">If I want to make a video call with my friends online, I use the webcam.</span>
+                
+                <span class="email-sentence" onclick="speak('Sometimes, I have to record a presentation for class. That is when I use the microphone.')">Sometimes, I have to record a presentation for class. That's when I use the microphone.</span>
+                
+                <span class="email-sentence" onclick="speak('At school, my teacher uses a smartboard to show us pictures, videos, and more.')">At school, my teacher uses a smartboard to show us pictures, videos, and more.</span>
+                
+                <span class="email-sentence" onclick="speak('At the end of the day, I print my homework using the printer. It is super helpful.')">At the end of the day, I print my homework using the printer. It's super helpful.</span>
+                
+                <span class="email-sentence" onclick="speak('Write soon and tell me about the digital tools you use.')">Write soon and tell me about the digital tools you use.</span>
+                
+                <br>
+                <span class="email-sentence" onclick="speak('Love, Joury')"><strong>Love,<br>Joury</strong></span>
+            </div>
+        </div>
+
+        <h3 style="margin-top: 35px; color: var(--question-color);">Comprehension Questions on Email</h3>
+        <div id="page23Qs"></div>
+        <button class="check-btn" onclick="checkPage23Answers()">Check Email Answers</button>
+    </div>
+
+    <!-- SECTION 4: EXERCISES -->
+    <div id="sec4" class="section">
+        <h2>Multiple Choice Exercises</h2>
+        <div id="mcqContainer"></div>
+        <button class="check-btn" onclick="checkMCQAnswers()">Check Exercises Answers</button>
+    </div>
+
+    <script>
+        // EXTENSIVE COMPREHENSIVE VOCABULARY LIST (ALL LESSON WORDS)
+        const vocabList = [
+            { en: "keyboard", ar: "لوحة مفاتيح", color: "blue" },
+            { en: "mouse", ar: "فأرة الكمبيوتر", color: "red" },
+            { en: "headphones", ar: "سماعات أذن", color: "blue" },
+            { en: "webcam", ar: "كاميرا ويب", color: "red" },
+            { en: "microphone", ar: "ميكروفون", color: "blue" },
+            { en: "smartboard", ar: "سبورة ذكية", color: "red" },
+            { en: "printer", ar: "طابعة", color: "blue" },
+            { en: "speakers", ar: "سماعات مكبر الصوت", color: "red" },
+            { en: "assignment", ar: "واجب / مهمة", color: "blue" },
+            { en: "presentation", ar: "عرض تقديمي", color: "red" },
+            { en: "challenge", ar: "تحدي", color: "blue" },
+            { en: "collaborate", ar: "يتعاون", color: "red" },
+            { en: "cheerful", ar: "مبتهج / مرح", color: "blue" },
+            { en: "curious", ar: "فضولي / محب للمعرفة", color: "red" },
+            { en: "invent", ar: "يخترع", color: "blue" },
+            { en: "discover", ar: "يكتشف", color: "red" },
+            { en: "digital tools", ar: "أدوات رقمية", color: "blue" },
+            { en: "screen", ar: "شاشة", color: "red" },
+            { en: "video call", ar: "مكالمة فيديو", color: "blue" },
+            { en: "record", ar: "يسجل صوت/فيديو", color: "red" },
+            { en: "print", ar: "يطبع", color: "blue" },
+            { en: "type", ar: "يكتب على المفاتيح", color: "red" },
+            { en: "tap", ar: "ينقر باللمس", color: "blue" },
+            { en: "click on", ar: "ينقر بالماوس على", color: "red" },
+            { en: "succeed", ar: "ينجح", color: "blue" },
+            { en: "pass", ar: "يجتاز", color: "red" },
+            { en: "appear", ar: "يظهر", color: "blue" },
+            { en: "disappear", ar: "يختفي", color: "red" },
+            { en: "nervous", ar: "متوتر", color: "blue" },
+            { en: "calm", ar: "هادئ", color: "red" },
+            { en: "achieve", ar: "يحقق / ينجز", color: "blue" },
+            { en: "tasks", ar: "مهام", color: "red" },
+            { en: "at school", ar: "في المدرسة", color: "blue" },
+            { en: "move around", ar: "يتنقل في", color: "red" },
+            { en: "at the end of", ar: "في نهاية", color: "blue" },
+            { en: "difficult", ar: "صعب", color: "red" },
+            { en: "hard", ar: "صعب / قاسي", color: "blue" },
+            { en: "announcement", ar: "إعلان", color: "red" },
+            { en: "excited", ar: "متحمس", color: "blue" }
+        ];
+
+        // Quiz items
+        const quizItems = [
+            { ar: "لوحة مفاتيح", type: "single", ans: ["keyboard"] },
+            { ar: "سماعات أذن", type: "single", ans: ["headphones"] },
+            { ar: "طابعة", type: "single", ans: ["printer"] },
+            { ar: "كاميرا ويب", type: "single", ans: ["webcam"] },
+            { ar: "عرض تقديمي", type: "single", ans: ["presentation"] },
+            { ar: "يتعاون", type: "single", ans: ["collaborate"] },
+            { ar: "يشعر (المضارع / الماضي / التصريف الثالث)", type: "verb", ans: ["feel", "felt", "felt"] },
+            { ar: "يكتب (المضارع / الماضي / التصريف الثالث)", type: "verb", ans: ["write", "wrote", "written"] },
+            { ar: "يجعل / يصنع (المضارع / الماضي / التصريف الثالث)", type: "verb", ans: ["make", "made", "made"] },
+            { ar: "يجد (المضارع / الماضي / التصريف الثالث)", type: "verb", ans: ["find", "found", "found"] },
+            { ar: "يقول (المضارع / الماضي / التصريف الثالث)", type: "verb", ans: ["say", "said", "said"] },
+            { ar: "يأتي (المضارع / الماضي / التصريف الثالث)", type: "verb", ans: ["come", "came", "come"] }
+        ];
+
+        // Email Comprehension MCQs
+        const emailQuestions = [
+            {
+                q: "1. What digital tool does Joury use to write her assignment?",
+                options: ["a. printer", "b. mouse", "c. keyboard", "d. webcam"],
+                correct: 2,
+                exp: "الشرح: ذكرت جوري في الإيميل أنها تستخدم لوحة المفاتيح (keyboard) لكتابة واجبها."
+            },
+            {
+                q: "2. Why does Joury use a microphone?",
+                options: ["a. To talk to friends online", "b. To write her homework", "c. To record class presentations", "d. To listen to music"],
+                correct: 2,
+                exp: "الشرح: يُستخدم الميكروفون (microphone) لتسجيل العروض التقديمية للفصل."
+            },
+            {
+                q: "3. Which tool is used to make video calls?",
+                options: ["a. headphones", "b. webcam", "c. smartboard", "d. printer"],
+                correct: 1,
+                exp: "الشرح: تُستخدم كاميرا الويب (webcam) لإجراء مكالمات الفيديو online."
+            },
+            {
+                q: "4. What does Joury say about the printer?",
+                options: ["a. It helps her watch videos.", "b. It is used to write notes.", "c. It is super helpful.", "d. It is used to talk online."],
+                correct: 2,
+                exp: "الشرح: وقالت جوري عن الطابعة أنها مفيدة جداً (It's super helpful)."
+            },
+            {
+                q: "5. How often does Joury use the digital devices?",
+                options: ["a. Every day", "b. Once a month", "c. Only on Fridays", "d. Never"],
+                correct: 0,
+                exp: "الشرح: ذكرت في بداية الإيميل أنها تستخدم الأجهزة الرقمية كل يوم (every day)."
+            },
+            {
+                q: "6. Why do you think the smartboard is an important tool?",
+                options: ["a. It plays games automatically", "b. It helps teachers show pictures, videos, and lessons to the whole class", "c. It prints paper", "d. It makes phone calls"],
+                correct: 1,
+                exp: "الشرح: السبورة الذكية تساعد المعلم على عرض الصور والفيديوهات والدروس للطلاب."
+            }
+        ];
+
+        // Exercises MCQs
+        const mergedMCQs = [
+            { q: "1. I use the mouse to move _______ the screen.", options: ["a) around", "b) over", "c) under", "d) between"], correct: 0, exp: "الشرح: نستخدم حرف الجر (around) مع الشاشة للتعبير عن التحرك بالفأرة move around the screen." },
+            { q: "2. My teacher uses a smartboard _______ school.", options: ["a) for", "b) on", "c) at", "d) by"], correct: 2, exp: "الشرح: حرف الجر الصحيح الذي يأتي مع كلمة school هو (at) فتصبح at school." },
+            { q: "3. The synonym of the word cheerful is _______.", options: ["a) nervous", "b) happy", "c) difficult", "d) curious"], correct: 1, exp: "الشرح: مرادف كلمة cheerful (مبتهج) هو كلمة (happy)." },
+            { q: "4. At the end _______ the day, I rest my eyes.", options: ["a) on", "b) with", "c) of", "d) for"], correct: 2, exp: "الشرح: التعبير الصحيح هو (at the end of) بمعنى في نهاية." },
+            { q: "5. We sometimes _______ a presentation with our teacher on Zoom.", options: ["a) record", "b) listen", "c) solve", "d) move"], correct: 0, exp: "الشرح: الفعل المناسب مع العرض التقديمي هو (record) بمعنى يسجل العرض." },
+            { q: "6. The antonym of the word appear is _______.", options: ["a) emerge", "b) discover", "c) disappear", "d) arrive"], correct: 2, exp: "الشرح: عكس كلمة appear (يظهر) هو كلمة (disappear) بمعنى يختفي." },
+            { q: "7. The synonym of the word difficult is _______.", options: ["a) easy", "b) hard", "c) simple", "d) calm"], correct: 1, exp: "الشرح: مرادف كلمة difficult (صعب) هو كلمة (hard)." },
+            { q: "8. The antonym of the word nervous is _______.", options: ["a) excited", "b) worried", "c) calm", "d) cheerful"], correct: 2, exp: "الشرح: عكس كلمة nervous (متوتر) هو (calm) بمعنى هادئ." },
+            { q: "9. To get the adjective of the word cheer, we add the suffix _______.", options: ["a) -ly", "b) -ment", "c) -ful", "d) -ity"], correct: 2, exp: "الشرح: للحصول على الصفة من كلمة cheer نضيف اللاحقة (ful-) لتصبح cheerful." },
+            { q: "10. To get the noun of the verb announce, we add the suffix _______.", options: ["a) -ing", "b) -ment", "c) -ed", "d) -al"], correct: 1, exp: "الشرح: للحصول على الاسم من الفعل announce نضيف اللاحقة (ment-) لتصبح announcement (إعلان)." },
+            { q: "11. The synonym of the word succeed is _______.", options: ["a) lose", "b) pass", "c) fail", "d) discover"], correct: 1, exp: "الشرح: مرادف كلمة succeed (ينجح) هو الفعل (pass) بمعنى يجتاز." },
+            { q: "12. To get the opposite of the word appear, we add the prefix _______.", options: ["a) un-", "b) dis-", "c) re-", "d) im-"], correct: 1, exp: "الشرح: للحصول على عكس كلمة appear نضيف البادئة (dis-) لتصبح disappear." },
+            { q: "13. To get the adjective of the verb excite, we use the suffix _______.", options: ["a) -ed", "b) -ful", "c) -ity", "d) -al"], correct: 0, exp: "الشرح: نضيف اللاحقة (ed-) لنحصل على الصفة excited (متحمس)." },
+            { q: "14. We usually click on a computer, but we _______ on a tablet.", options: ["a) click", "b) tap", "c) lock", "d) discover"], correct: 1, exp: "الشرح: نستخدم الفعل (tap) مع الأجهزة التي تعمل باللمس مثل الـ tablet." },
+            { q: "15. Scientists _______ new machines.", options: ["a) invent", "b) discover", "c) appear", "d) collaborate"], correct: 0, exp: "الشرح: العلماء يبتكرون ويخترعون أجهزة جديدة لذلك نستخدم (invent)." },
+            { q: "16. We use a mouse to click _______ icons on a computer screen.", options: ["a) on", "b) to", "c) for", "d) in"], correct: 0, exp: "الشرح: ينقر على الأيقونة يأخذ حرف الجر on فتصبح (click on)." },
+            { q: "17. My classmates and I always _______ to finish our science project.", options: ["a) disappear", "b) collaborate", "c) lock", "d) appear"], correct: 1, exp: "الشرح: نتعاون معاً لإنجاز المشروع لذلك نختار الفعل (collaborate)." },
+            { q: "18. My sister is very _______; she always asks questions to learn new things.", options: ["a) nervous", "b) curious", "c) cheerful", "d) difficult"], correct: 1, exp: "الشرح: الشخص الذي يسأل كثيراً ليتعلم يكون فضولياً أو محباً للمعرفة (curious)." },
+            { q: "19. We use a webcam to _______ with our teacher online.", options: ["a) do homework", "b) make a video call", "c) solve a challenge", "d) show pictures"], correct: 1, exp: "الشرح: تُستخدم الكاميرا لإجراء مكالمات الفيديو online فتكون (make a video call)." }
+        ];
+
+        // Speech Logic
+        let currentVoiceType = 'female';
+        let currentSpeed = 1.0;
+        let selectedVoiceObj = null;
+
+        function loadVoices() {
+            const voices = window.speechSynthesis.getVoices();
+            if (!voices.length) return;
+            if (currentVoiceType === 'female') {
+                selectedVoiceObj = voices.find(v => v.lang.startsWith('en') && (v.name.includes('Zira') || v.name.includes('Female') || v.name.includes('Samantha') || v.name.includes('Google US English'))) || voices[0];
+            } else {
+                selectedVoiceObj = voices.find(v => v.lang.startsWith('en') && (v.name.includes('David') || v.name.includes('Male') || v.name.includes('George'))) || voices[0];
+            }
+        }
+
+        window.speechSynthesis.onvoiceschanged = loadVoices;
+
+        function setVoice(type) {
+            currentVoiceType = type;
+            document.getElementById('btn-female').classList.toggle('selected', type === 'female');
+            document.getElementById('btn-male').classList.toggle('selected', type === 'male');
+            loadVoices();
+        }
+
+        function setSpeed(speed) {
+            currentSpeed = speed;
+            const btns = document.querySelectorAll('.audio-controls button');
+            btns.forEach(b => {
+                if (b.innerText.includes(speed + 'x')) {
+                    b.classList.add('selected');
+                } else if (b.innerText.includes('x')) {
+                    b.classList.remove('selected');
+                }
+            });
+        }
+
+        function speak(text) {
+            window.speechSynthesis.cancel();
+            const utterance = new SpeechSynthesisUtterance(text);
+            utterance.rate = currentSpeed;
+            if (selectedVoiceObj) utterance.voice = selectedVoiceObj;
+            window.speechSynthesis.speak(utterance);
+        }
+
+        function speakCustom() {
+            const txt = document.getElementById('customText').value;
+            if (txt.trim()) speak(txt);
+        }
+
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            
+            const btnIdx = ['sec1', 'sec2', 'sec3', 'sec4'].indexOf(id);
+            document.querySelectorAll('.nav-btn')[btnIdx].classList.add('active');
+        }
+
+        function initVocab() {
+            const grid = document.getElementById('vocabGrid');
+            grid.innerHTML = '';
+            vocabList.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'vocab-card';
+                card.onclick = () => speak(item.en);
+                
+                const wordClass = item.color === 'blue' ? 'vocab-word-blue' : 'vocab-word-red';
+                card.innerHTML = `
+                    <div class="${wordClass}">${item.en}</div>
+                    <div class="vocab-meaning">${item.ar}</div>
+                    <small style="color: #666; font-size: 1.05rem; display: block; margin-top: 5px;">🔊 اضغط للاستماع</small>
+                `;
+                grid.appendChild(card);
+            });
+        }
+
+        function renderQuiz() {
+            const tbody = document.getElementById('quizTableBody');
+            tbody.innerHTML = '';
+            
+            quizItems.forEach((item, idx) => {
+                const tr = document.createElement('tr');
+                const colorClass = (idx % 2 === 0) ? 'input-blue' : 'input-red';
+                
+                let inputHtml = '';
+                if (item.type === 'single') {
+                    inputHtml = `
+                        <div class="quiz-input-group">
+                            <input type="text" class="quiz-input ${colorClass}" id="q_${idx}_0" placeholder="English Word">
+                            <div class="correction-msg" id="corr_${idx}_0"></div>
+                        </div>
+                    `;
+                } else {
+                    inputHtml = `
+                        <div style="display: flex; gap: 10px; justify-content: center;">
+                            <div class="quiz-input-group">
+                                <input type="text" class="quiz-input ${colorClass}" id="q_${idx}_0" placeholder="V1">
+                                <div class="correction-msg" id="corr_${idx}_0"></div>
+                            </div>
+                            <div class="quiz-input-group">
+                                <input type="text" class="quiz-input ${colorClass}" id="q_${idx}_1" placeholder="V2">
+                                <div class="correction-msg" id="corr_${idx}_1"></div>
+                            </div>
+                            <div class="quiz-input-group">
+                                <input type="text" class="quiz-input ${colorClass}" id="q_${idx}_2" placeholder="V3">
+                                <div class="correction-msg" id="corr_${idx}_2"></div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                tr.innerHTML = `
+                    <td style="font-size: 1.4rem; font-weight: 900; direction: rtl;">${item.ar}</td>
+                    <td>${inputHtml}</td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        function checkQuizAnswers() {
+            let correctCount = 0;
+            let totalInputs = 0;
+
+            quizItems.forEach((item, idx) => {
+                if (item.type === 'single') {
+                    totalInputs++;
+                    const input = document.getElementById(`q_${idx}_0`);
+                    const msgDiv = document.getElementById(`corr_${idx}_0`);
+                    const userVal = input.value.trim().toLowerCase();
+                    const correctVal = item.ans[0].toLowerCase();
+
+                    if (userVal === correctVal) {
+                        correctCount++;
+                        input.style.borderColor = '#2e7d32';
+                        input.style.backgroundColor = '#e8f5e9';
+                        msgDiv.innerHTML = '<span style="color: #2e7d32;">✔ إجابة صحيحة</span>';
+                    } else {
+                        input.style.borderColor = '#c62828';
+                        input.style.backgroundColor = '#ffebee';
+                        msgDiv.innerHTML = `✖ هذا خطأ والصح هو: <strong>${item.ans[0]}</strong>`;
+                    }
+                } else {
+                    item.ans.forEach((ansWord, subIdx) => {
+                        totalInputs++;
+                        const input = document.getElementById(`q_${idx}_${subIdx}`);
+                        const msgDiv = document.getElementById(`corr_${idx}_${subIdx}`);
+                        const userVal = input.value.trim().toLowerCase();
+                        const correctVal = ansWord.toLowerCase();
+
+                        if (userVal === correctVal) {
+                            correctCount++;
+                            input.style.borderColor = '#2e7d32';
+                            input.style.backgroundColor = '#e8f5e9';
+                            msgDiv.innerHTML = '<span style="color: #2e7d32;">✔</span>';
+                        } else {
+                            input.style.borderColor = '#c62828';
+                            input.style.backgroundColor = '#ffebee';
+                            msgDiv.innerHTML = `✖ الصح: <strong>${ansWord}</strong>`;
+                        }
+                    });
+                }
+            });
+
+            const scorePercent = Math.round((correctCount / totalInputs) * 100);
+            const feedback = document.getElementById('quizFeedback');
+            feedback.innerHTML = `📊 النتيجة الإجمالية: ${correctCount} من ${totalInputs} (${scorePercent}%)`;
+            feedback.style.color = scorePercent >= 70 ? '#2e7d32' : '#c62828';
+        }
+
+        function initDigitalDevices() {
+            const p23Container = document.getElementById('page23Qs');
+            p23Container.innerHTML = '';
+            emailQuestions.forEach((q, idx) => {
+                p23Container.appendChild(createMCQCard(q, `p23_${idx}`));
+            });
+        }
+
+        function initMergedMCQs() {
+            const container = document.getElementById('mcqContainer');
+            container.innerHTML = '';
+            mergedMCQs.forEach((q, idx) => {
+                container.appendChild(createMCQCard(q, `mcq_${idx}`));
+            });
+        }
+
+        function createMCQCard(qObj, namePrefix) {
+            const card = document.createElement('div');
+            card.className = 'mc-card';
+            
+            let optionsHtml = '';
+            qObj.options.forEach((opt, oIdx) => {
+                optionsHtml += `
+                    <div class="mc-option" onclick="selectOption(this, '${namePrefix}')" data-opt="${oIdx}">
+                        <span>${opt}</span>
+                        <span class="status-icon" id="status_${namePrefix}_${oIdx}"></span>
+                    </div>`;
+            });
+
+            card.innerHTML = `
+                <div class="mc-q">${qObj.q}</div>
+                <div class="mc-options" id="opts_${namePrefix}">${optionsHtml}</div>
+                <div class="explanation" id="exp_${namePrefix}">
+                    <strong>الشرح والتوضيح:</strong> ${qObj.exp}
+                </div>
+            `;
+            card.dataset.correct = qObj.correct;
+            return card;
+        }
+
+        function selectOption(elem, namePrefix) {
+            const parent = document.getElementById(`opts_${namePrefix}`);
+            parent.querySelectorAll('.mc-option').forEach(o => o.classList.remove('selected'));
+            elem.classList.add('selected');
+        }
+
+        function checkPage23Answers() {
+            const cards = document.querySelectorAll('#page23Qs .mc-card');
+            verifyMCQCards(cards, 'p23');
+        }
+
+        function checkMCQAnswers() {
+            const cards = document.querySelectorAll('#mcqContainer .mc-card');
+            verifyMCQCards(cards, 'mcq');
+        }
+
+        function verifyMCQCards(cards, prefix) {
+            cards.forEach((card, cardIdx) => {
+                const correctIdx = parseInt(card.dataset.correct);
+                const selected = card.querySelector('.mc-option.selected');
+                const exp = card.querySelector('.explanation');
+                const namePrefix = `${prefix}_${cardIdx}`;
+                
+                exp.style.display = 'block';
+
+                card.querySelectorAll('.mc-option').forEach((opt, idx) => {
+                    const iconSpan = document.getElementById(`status_${namePrefix}_${idx}`);
+                    
+                    if (idx === correctIdx) {
+                        opt.style.backgroundColor = '#d4edda';
+                        opt.style.borderColor = '#2e7d32';
+                        opt.style.color = '#1b5e20';
+                        if (iconSpan) iconSpan.innerHTML = '✔';
+                    } else if (selected && parseInt(selected.dataset.opt) === idx) {
+                        opt.style.backgroundColor = '#f8d7da';
+                        opt.style.borderColor = '#c62828';
+                        opt.style.color = '#b71c1c';
+                        if (iconSpan) iconSpan.innerHTML = '✖';
+                    } else {
+                        if (iconSpan) iconSpan.innerHTML = '';
+                    }
+                });
+            });
+        }
+
+        window.onload = () => {
+            loadVoices();
+            initVocab();
+            renderQuiz();
+            initDigitalDevices();
+            initMergedMCQs();
+        };
+    </script>
+</body>
+</html>
